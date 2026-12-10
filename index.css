@@ -1,0 +1,518 @@
+/* ==========================================================================
+   1. Variáveis e Configurações Base (Paleta Editorial Sóbria)
+   ========================================================================== */
+:root {
+  --bg-page: #f9f9f8;          /* Branco papel suave, evita cansaço visual */
+  --bg-surface: #ffffff;       /* Fundo de elementos elevados (inputs, tabelas) */
+  --bg-subtle: #f1f2f4;        /* Fundo discreto para blocos de código e cabeçalhos */
+  --text-primary: #1a1d20;     /* Cinza quase preto para leitura nítida */
+  --text-secondary: #525860;   /* Cinza ardósia para legendas e textos auxiliares */
+  --accent-primary: #1b365d;   /* Azul marinho institucional (sério e formal) */
+  --accent-hover: #0f213a;     /* Azul mais escuro para interações */
+  --border-color: #d8dce3;     /* Bordas finas e estruturais */
+  
+  --font-serif: "Georgia", "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Centraliza o documento como uma folha editorial */
+body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   2. Cabeçalhos e Navegação
+   ========================================================================== */
+/* Primeiro Header (Título da página) */
+body > header:first-of-type {
+  border-bottom: 2px solid var(--text-primary);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+body > header:first-of-type h1 {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem 0;
+  color: var(--text-primary);
+}
+
+body > header:first-of-type h2 {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Segundo Header (Barra de Navegação do Site) */
+body > header:nth-of-type(2) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  margin-bottom: 3rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+body > header:nth-of-type(2) > a {
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+body > header:nth-of-type(2) h1 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   3. Seções, Divisores e Tipografia
+   ========================================================================== */
+section {
+  margin-bottom: 3rem;
+}
+
+/* Títulos principais de cada seção */
+section > h1:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.04em; }
+h6 { font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-secondary); }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: 3rem 0;
+}
+
+/* Links */
+a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Estiliza o segundo link da seção "Links" como botão formal */
+section a + a {
+  display: inline-block;
+  margin-left: 1rem;
+  padding: 0.5rem 1.25rem;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 3px;
+}
+
+section a + a:hover {
+  background-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. Listas e Listas de Definição
+   ========================================================================== */
+ul, ol {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+dl {
+  margin-bottom: 1.75rem;
+  border-left: 2px solid var(--border-color);
+  padding-left: 1.25rem;
+}
+
+dt {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.75rem;
+}
+
+dd {
+  margin-left: 0;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   5. Formulários e Botões
+   ========================================================================== */
+fieldset {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  border-radius: 4px;
+}
+
+legend {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0 0.75rem;
+  color: var(--text-primary);
+}
+
+form div {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+
+/* Texto auxiliar abaixo dos inputs */
+form div p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+}
+
+/* Radio buttons e Checkboxes */
+form ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+form ul label,
+label:has(input[type="checkbox"]) {
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+/* Botões e Submit */
+button,
+input[type="submit"] {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background-color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 3px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Diferenciação sutil para o terceiro botão ("A large button") */
+section button:last-of-type {
+  padding: 0.85rem 1.85rem;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   6. Artigos, Citações e Código
+   ========================================================================== */
+article {
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+article > h1:first-child {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-primary);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 0;
+}
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 3px solid var(--accent-primary);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+blockquote p {
+  margin-bottom: 0.5rem;
+}
+
+blockquote a {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Blocos de Código e Terminal */
+pre {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+code, samp, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+kbd {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0.1rem 0.4rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. Tabelas
+   ========================================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+thead th {
+  background-color: var(--bg-subtle);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-top: 2px solid var(--text-primary);
+  border-bottom: 2px solid var(--text-primary);
+}
+
+tfoot td {
+  background-color: var(--bg-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+tbody tr:hover {
+  background-color: #f4f6f9;
+}
+
+/* ==========================================================================
+   8. Mídia e Elementos Semânticos Diversos
+   ========================================================================== */
+figure {
+  margin: 2rem 0;
+  padding: 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+progress, meter {
+  width: 220px;
+  height: 14px;
+  accent-color: var(--accent-primary);
+}
+
+abbr {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+var {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+time {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   9. Rodapés (Footers)
+   ========================================================================== */
+footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+address {
+  font-style: normal;
+  margin-top: 0.25rem;
+}
